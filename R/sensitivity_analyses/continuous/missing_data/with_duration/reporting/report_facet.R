@@ -3,7 +3,7 @@ pacman::p_load(readxl,dplyr,tidyverse,ggplot2,ggh4x)
 
 
 ## ----------------------------------------------------------------------------------------------------------------
-results=read_xlsx("C:\\Users\\P095206\\OneDrive - Amsterdam UMC\\Shared material with Elia\\PhD\\Project 5 - Simulation study in SATs\\Data\\paper\\with duration\\continuous\\results_01.xlsx")
+results=read_xlsx(file.path(Sys.getenv("SIM_PROJECT"),"Data/paper/with duration/continuous/results_01.xlsx"))
 
 
 ## ----------------------------------------------------------------------------------------------------------------
@@ -217,5 +217,5 @@ smd_long %>%
 
 
 ## ----------------------------------------------------------------------------------------------------------------
-knitr::purl("C:\\Users\\P095206\\OneDrive - Amsterdam UMC\\Shared material with Elia\\PhD\\Project 5 - Simulation study in SATs\\Code\\paper\\R\\main_analysis\\with duration\\continuous\\reporting\\report_facet.qmd")
+knitr::purl(file.path(Sys.getenv("SIM_CODE"),"main_analysis/with duration/continuous/reporting/report_facet.qmd"))
 

@@ -5,9 +5,9 @@ pacman::p_load(dplyr,ggplot2,lubridate,ipw,emmeans,marginaleffects,
 
 
 ## -------------------------------------------------------------------------------------------------------
-function_dirs=c("C:\\Users\\P095206\\OneDrive - Amsterdam UMC\\Shared material with Elia\\PhD\\Project 5 - Simulation study in SATs\\Code\\paper\\R\\functions\\wrapper\\time_to_event",
-                "C:\\Users\\P095206\\OneDrive - Amsterdam UMC\\Shared material with Elia\\PhD\\Project 5 - Simulation study in SATs\\Code\\paper\\R\\functions\\matching",
-                "C:\\Users\\P095206\\OneDrive - Amsterdam UMC\\Shared material with Elia\\PhD\\Project 5 - Simulation study in SATs\\Code\\paper\\R\\functions\\regression")
+function_dirs=c(file.path(Sys.getenv("SIM_CODE"),"functions/wrapper/time_to_event"),
+                file.path(Sys.getenv("SIM_CODE"),"functions/matching"),
+                file.path(Sys.getenv("SIM_CODE"),"functions/regression"))
 for (i in 1:length(function_dirs)){
   files=list.files(function_dirs[i], pattern = "\\.R$", full.names = TRUE)
   sapply(files, source)
@@ -272,9 +272,9 @@ df %>%
 
 
 ## -------------------------------------------------------------------------------------------------------
-writexl::write_xlsx(df,"C:\\Users\\P095206\\OneDrive - Amsterdam UMC\\Shared material with Elia\\PhD\\Project 5 - Simulation study in SATs\\Data\\population_hui_like_without_dur.xlsx")
+writexl::write_xlsx(df,file.path(Sys.getenv("SIM_PROJECT"),"Data/population_hui_like_without_dur.xlsx"))
 
 
 ## -------------------------------------------------------------------------------------------------------
-knitr::purl("C:\\Users\\P095206\\OneDrive - Amsterdam UMC\\Shared material with Elia\\PhD\\Project 5 - Simulation study in SATs\\Code\\paper\\R\\main_analysis\\without duration\\continuous\\dgm\\linear\\shape_linear.qmd")
+knitr::purl(file.path(Sys.getenv("SIM_CODE"),"main_analysis/without duration/continuous/dgm/linear/shape_linear.qmd"))
 

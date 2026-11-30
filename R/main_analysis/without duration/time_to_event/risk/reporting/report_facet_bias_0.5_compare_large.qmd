@@ -18,10 +18,10 @@ Bias, coverage, power
 
 ```{r}
 # mild confounding
-results_mild=readRDS("C:\\Users\\P095206\\OneDrive - Amsterdam UMC\\Shared material with Elia\\PhD\\Project 5 - Simulation study in SATs\\Data\\paper\\main_analysis\\without duration\\time_to_event\\results_population_rr_single_boot_bias_0.5_large.rds") %>% 
+results_mild=readRDS(file.path(Sys.getenv("SIM_PROJECT"),"Data/paper/main_analysis/without duration/time_to_event/results_population_rr_single_boot_bias_0.5_large.rds")) %>% 
   mutate(confounding="mild")
 # no confounding
-results_no=readRDS("C:\\Users\\P095206\\OneDrive - Amsterdam UMC\\Shared material with Elia\\PhD\\Project 5 - Simulation study in SATs\\Data\\paper\\main_analysis\\without duration\\time_to_event\\results_population_rr_no_confounding_single_boot_bias_0.5_large.rds") %>% 
+results_no=readRDS(file.path(Sys.getenv("SIM_PROJECT"),"Data/paper/main_analysis/without duration/time_to_event/results_population_rr_no_confounding_single_boot_bias_0.5_large.rds")) %>% 
   mutate(confounding="no")
 # bind together
 results=bind_rows(results_mild,results_no)
@@ -310,5 +310,5 @@ smd_long %>%
 # knitr
 
 ```{r}
-knitr::purl("C:\\Users\\P095206\\OneDrive - Amsterdam UMC\\Shared material with Elia\\PhD\\Project 5 - Simulation study in SATs\\Code\\paper\\R\\main_analysis\\without duration\\time_to_event\\risk\\reporting\\report_facet_bias_0.5_compare_large.qmd")
+knitr::purl(file.path(Sys.getenv("SIM_CODE"),"main_analysis/without duration/time_to_event/risk/reporting/report_facet_bias_0.5_compare_large.qmd"))
 ```

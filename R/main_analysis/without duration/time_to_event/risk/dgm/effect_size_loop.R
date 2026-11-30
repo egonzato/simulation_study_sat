@@ -3,9 +3,9 @@ pacman::p_load(dplyr,lubridate,survival,survminer,ggsurvfit,rlang,ipw,ggplot2)
 
 
 ## -------------------------------------------------------------------------------------------------------------
-function_dirs=c("C:\\Users\\P095206\\OneDrive - Amsterdam UMC\\Shared material with Elia\\PhD\\Project 5 - Simulation study in SATs\\Code\\paper\\R\\functions\\wrapper\\time_to_event",
-                "C:\\Users\\P095206\\OneDrive - Amsterdam UMC\\Shared material with Elia\\PhD\\Project 5 - Simulation study in SATs\\Code\\paper\\R\\functions\\matching",
-                "C:\\Users\\P095206\\OneDrive - Amsterdam UMC\\Shared material with Elia\\PhD\\Project 5 - Simulation study in SATs\\Code\\paper\\R\\functions\\regression")
+function_dirs=c(file.path(Sys.getenv("SIM_CODE"),"functions/wrapper/time_to_event"),
+                file.path(Sys.getenv("SIM_CODE"),"functions/matching"),
+                file.path(Sys.getenv("SIM_CODE"),"functions/regression"))
 for (i in 1:length(function_dirs)){
   files=list.files(function_dirs[i], pattern = "\\.R$", full.names = TRUE)
 sapply(files, source)
@@ -100,7 +100,7 @@ names(ks) = targets
 
 ## -------------------------------------------------------------------------------------------------------------
 # set path
-folder="C:\\Users\\P095206\\OneDrive - Amsterdam UMC\\Shared material with Elia\\PhD\\Project 5 - Simulation study in SATs\\Data\\paper\\main_analysis\\without duration\\time_to_event\\population_rr_"
+folder=file.path(Sys.getenv("SIM_PROJECT"),"Data/paper/main_analysis/without duration/time_to_event/population_rr_")
 # save multiple dataset
 for (i in 1:length(targets)){
   # apply treatment
@@ -119,5 +119,5 @@ for (i in 1:length(targets)){
 
 
 ## -------------------------------------------------------------------------------------------------------------
-knitr::purl("C:\\Users\\P095206\\OneDrive - Amsterdam UMC\\Shared material with Elia\\PhD\\Project 5 - Simulation study in SATs\\Code\\paper\\R\\main_analysis\\without duration\\time_to_event\\risk\\dgm\\effect_size_loop.qmd")
+knitr::purl(file.path(Sys.getenv("SIM_CODE"),"main_analysis/without duration/time_to_event/risk/dgm/effect_size_loop.qmd"))
 

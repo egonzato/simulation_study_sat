@@ -14,9 +14,9 @@ pacman::p_load(dplyr,tidyr,tidyverse,ggplot2,lpSolve,readxl,
 # Source functions
 
 ```{r}
-function_dirs=c("C:\\Users\\P095206\\OneDrive - Amsterdam UMC\\Shared material with Elia\\PhD\\Project 5 - Simulation study in SATs\\Code\\paper\\R\\functions\\wrapper\\continuous\\with duration",
-                "C:\\Users\\P095206\\OneDrive - Amsterdam UMC\\Shared material with Elia\\PhD\\Project 5 - Simulation study in SATs\\Code\\paper\\R\\functions\\matching",
-                "C:\\Users\\P095206\\OneDrive - Amsterdam UMC\\Shared material with Elia\\PhD\\Project 5 - Simulation study in SATs\\Code\\paper\\R\\functions\\regression")
+function_dirs=c(file.path(Sys.getenv("SIM_CODE"),"functions/wrapper/continuous/with duration"),
+                file.path(Sys.getenv("SIM_CODE"),"functions/matching"),
+                file.path(Sys.getenv("SIM_CODE"),"functions/regression"))
 for (i in 1:length(function_dirs)){
   files=list.files(function_dirs[i], pattern = "\\.R$", full.names = TRUE)
 sapply(files, source)
@@ -26,8 +26,8 @@ sapply(files, source)
 # Load dataset
 
 ```{r,warning=FALSE}
-df=readRDS("C:\\Users\\P095206\\OneDrive - Amsterdam UMC\\Shared material with Elia\\PhD\\Project 5 - Simulation study in SATs\\Data\\paper\\main_analysis\\with duration\\continuous\\population_diff_0.15.rds") 
-#df=readxl::read_xlsx("C:\\Users\\P095206\\OneDrive - Amsterdam UMC\\Shared material with Elia\\PhD\\Project 5 - Simulation study in SATs\\Data\\population_hui_like_dur.xlsx")
+df=readRDS(file.path(Sys.getenv("SIM_PROJECT"),"Data/paper/main_analysis/with duration/continuous/population_diff_0.15.rds")) 
+#df=readxl::read_xlsx(file.path(Sys.getenv("SIM_PROJECT"),"Data/population_hui_like_dur.xlsx"))
 # keep only treated participants with enough visits
 df=df %>% 
   group_by(id) %>% 
@@ -341,5 +341,5 @@ ate=summary(contrast(estimand, method="trt.vs.ctrl", ref=1))$estimate[1]
 # purl
 
 ```{r}
-knitr::purl("C:\\Users\\P095206\\OneDrive - Amsterdam UMC\\Shared material with Elia\\PhD\\Project 5 - Simulation study in SATs\\Code\\paper\\R\\main_analysis\\with duration\\continuous\\single_methods\\single_methods.qmd")
+knitr::purl(file.path(Sys.getenv("SIM_CODE"),"main_analysis/with duration/continuous/single_methods/single_methods.qmd"))
 ```

@@ -9,8 +9,8 @@ suppressPackageStartupMessages(library(dplyr))
 args=commandArgs(trailingOnly=TRUE)
 effect=if (length(args)>=1) args[1] else "0.15"
 n_reps=if (length(args)>=2) as.integer(args[2]) else NA
-root=Sys.getenv("SIM_ROOT",unset="C:/Users/P095206/OneDrive - Amsterdam UMC/Shared material with Elia/PhD/Project 5 - Simulation study in SATs")
-data_dir=file.path(root,"Data","paper","main_analysis","without duration","continuous")
+if (Sys.getenv("SIM_PROJECT")=="") stop("set SIM_PROJECT (laptop: ~/.Renviron; HPC: export it before running)")
+data_dir=file.path(Sys.getenv("SIM_PROJECT"),"Data","paper","main_analysis","without duration","continuous")
 out_dir=file.path(data_dir,"hpc")
 
 files=list.files(out_dir,pattern=paste0("^results_diff_",gsub(".","\\.",effect,fixed=TRUE),"_cell[0-9]+_chunk[0-9]+\\.rds$"),full.names=TRUE)

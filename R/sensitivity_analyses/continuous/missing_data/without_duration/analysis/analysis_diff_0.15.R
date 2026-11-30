@@ -8,7 +8,7 @@ pacman::p_load(readxl,dplyr,tidyverse,optmatch,lpSolve,smd,WeightIt,lme4,
 ## -------------------------------------------------------------------------------------------------------------
 # missingness mechanism: "mcar" or "mar" (populations created in dgm/missingness.qmd)
 mechanism="mcar"
-df=readRDS(paste0("C:\\Users\\P095206\\OneDrive - Amsterdam UMC\\Shared material with Elia\\PhD\\Project 5 - Simulation study in SATs\\Data\\paper\\sensitivity_analysis\\missing_data\\without duration\\population_diff_0.15_",mechanism,".rds")) %>% 
+df=readRDS(paste0(file.path(Sys.getenv("SIM_PROJECT"),"Data/paper/sensitivity_analysis/missing_data/without duration/population_diff_0.15_"),mechanism,".rds")) %>% 
   filter(timen<=2) %>% 
   select(id,timen,trt_overall,trt,aoo,sex,hui_trt,yoo) %>% 
   group_by(id,trt) %>% 
@@ -19,9 +19,9 @@ nrow(df)
 
 
 ## ----warning=F------------------------------------------------------------------------------------------------
-function_dirs=c("C:\\Users\\P095206\\OneDrive - Amsterdam UMC\\Shared material with Elia\\PhD\\Project 5 - Simulation study in SATs\\Code\\paper\\R\\functions\\wrapper\\continuous\\without duration",
-                "C:\\Users\\P095206\\OneDrive - Amsterdam UMC\\Shared material with Elia\\PhD\\Project 5 - Simulation study in SATs\\Code\\paper\\R\\functions\\matching",
-                "C:\\Users\\P095206\\OneDrive - Amsterdam UMC\\Shared material with Elia\\PhD\\Project 5 - Simulation study in SATs\\Code\\paper\\R\\functions\\regression")
+function_dirs=c(file.path(Sys.getenv("SIM_CODE"),"functions/wrapper/continuous/without duration"),
+                file.path(Sys.getenv("SIM_CODE"),"functions/matching"),
+                file.path(Sys.getenv("SIM_CODE"),"functions/regression"))
 for (i in 1:length(function_dirs)){
   files=list.files(function_dirs[i], pattern = "\\.R$", full.names = TRUE)
 sapply(files, source)
@@ -170,9 +170,9 @@ elapsed; elapsed["elapsed"]
 
 
 ## -------------------------------------------------------------------------------------------------------------
-saveRDS(results,paste0("C:\\Users\\P095206\\OneDrive - Amsterdam UMC\\Shared material with Elia\\PhD\\Project 5 - Simulation study in SATs\\Data\\paper\\sensitivity_analysis\\missing_data\\without duration\\results_diff_0.15_",mechanism,".rds"))
+saveRDS(results,paste0(file.path(Sys.getenv("SIM_PROJECT"),"Data/paper/sensitivity_analysis/missing_data/without duration/results_diff_0.15_"),mechanism,".rds"))
 
 
 ## -------------------------------------------------------------------------------------------------------------
-knitr::purl("C:\\Users\\P095206\\OneDrive - Amsterdam UMC\\Shared material with Elia\\PhD\\Project 5 - Simulation study in SATs\\Code\\paper\\R\\sensitivity_analyses\\continuous\\missing_data\\without_duration\\analysis\\analysis_diff_0.15.qmd")
+knitr::purl(file.path(Sys.getenv("SIM_CODE"),"sensitivity_analyses/continuous/missing_data/without_duration/analysis/analysis_diff_0.15.qmd"))
 

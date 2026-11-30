@@ -22,7 +22,7 @@ pacman::p_load(dplyr,lubridate)
 # Settings
 
 ```{r}
-source("C:\\Users\\P095206\\OneDrive - Amsterdam UMC\\Shared material with Elia\\PhD\\Project 5 - Simulation study in SATs\\Code\\paper\\R\\functions\\wrapper\\continuous\\without duration\\rtruncexp.R")
+source(file.path(Sys.getenv("SIM_CODE"),"functions/wrapper/continuous/without duration/rtruncexp.R"))
 # shape, as chosen in shape_logistic.qmd
 expit=function(x) 1/(1+exp(-x)); logit=function(p) log(p/(1-p))
 L=-0.36; U=1
@@ -143,5 +143,5 @@ cat(paste0("aoo_mean=",round(mean(pop$aoo),4),"; male_mean=",round(mean(pop$male
 # knitr
 
 ```{r}
-knitr::purl("C:\\Users\\P095206\\OneDrive - Amsterdam UMC\\Shared material with Elia\\PhD\\Project 5 - Simulation study in SATs\\Code\\paper\\R\\sensitivity_analyses\\continuous\\non_linear_decay\\without_duration\\dgm\\logistic\\tune_logistic.qmd")
+knitr::purl(file.path(Sys.getenv("SIM_CODE"),"sensitivity_analyses/continuous/non_linear_decay/without_duration/dgm/logistic/tune_logistic.qmd"))
 ```

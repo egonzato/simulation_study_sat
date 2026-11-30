@@ -34,7 +34,7 @@ tibble(t=seq(0,10,by=0.05)) %>%
 
 
 ## -------------------------------------------------------------------------------------------------------
-source_dir="C:\\Users\\P095206\\OneDrive - Amsterdam UMC\\Shared material with Elia\\PhD\\Project 5 - Simulation study in SATs\\Code\\paper\\R\\functions\\wrapper\\continuous\\without duration\\"
+source_dir=file.path(Sys.getenv("SIM_CODE"),"functions/wrapper/continuous/without duration/")
 source(paste0(source_dir,"rtruncexp.R"))
 set.seed(3111963)
 n=300
@@ -101,5 +101,5 @@ visits %>% filter(timen>=1.9,timen<=2.1) %>%
 
 
 ## -------------------------------------------------------------------------------------------------------
-knitr::purl("C:\\Users\\P095206\\OneDrive - Amsterdam UMC\\Shared material with Elia\\PhD\\Project 5 - Simulation study in SATs\\Code\\paper\\R\\sensitivity_analyses\\continuous\\non_linear_decay\\without_duration\\dgm\\logistic\\shape_logistic.qmd")
+knitr::purl(file.path(Sys.getenv("SIM_CODE"),"sensitivity_analyses/continuous/non_linear_decay/without_duration/dgm/logistic/shape_logistic.qmd"))
 

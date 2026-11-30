@@ -14,9 +14,9 @@ pacman::p_load(readxl,dplyr,tidyverse,optmatch,lpSolve,
 # Source methods
 
 ```{r}
-function_dirs=c("C:\\Users\\P095206\\OneDrive - Amsterdam UMC\\Shared material with Elia\\PhD\\Project 5 - Simulation study in SATs\\Code\\paper\\R\\functions\\wrapper\\time_to_event",
-                "C:\\Users\\P095206\\OneDrive - Amsterdam UMC\\Shared material with Elia\\PhD\\Project 5 - Simulation study in SATs\\Code\\paper\\R\\functions\\matching",
-                "C:\\Users\\P095206\\OneDrive - Amsterdam UMC\\Shared material with Elia\\PhD\\Project 5 - Simulation study in SATs\\Code\\paper\\R\\functions\\regression")
+function_dirs=c(file.path(Sys.getenv("SIM_CODE"),"functions/wrapper/time_to_event"),
+                file.path(Sys.getenv("SIM_CODE"),"functions/matching"),
+                file.path(Sys.getenv("SIM_CODE"),"functions/regression"))
 for (i in 1:length(function_dirs)){
   files=list.files(function_dirs[i], pattern = "\\.R$", full.names = TRUE)
 sapply(files, source)
@@ -26,7 +26,7 @@ sapply(files, source)
 # Load dataset
 
 ```{r}
-pop=readRDS("C:\\Users\\P095206\\OneDrive - Amsterdam UMC\\Shared material with Elia\\PhD\\Project 5 - Simulation study in SATs\\Data\\paper\\main_analysis\\with duration\\time_to_event\\population_rr_0.5.rds")
+pop=readRDS(file.path(Sys.getenv("SIM_PROJECT"),"Data/paper/main_analysis/with duration/time_to_event/population_rr_0.5.rds"))
 ```
 
 ## Select some patients to run functions
@@ -483,5 +483,5 @@ for (b in 1:B){
 # knitr
 
 ```{r}
-knitr::purl("C:\\Users\\P095206\\OneDrive - Amsterdam UMC\\Shared material with Elia\\PhD\\Project 5 - Simulation study in SATs\\Code\\paper\\R\\main_analysis\\with duration\\time_to_event\\risk\\single_methods\\single_methods.qmd")
+knitr::purl(file.path(Sys.getenv("SIM_CODE"),"main_analysis/with duration/time_to_event/risk/single_methods/single_methods.qmd"))
 ```

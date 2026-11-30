@@ -6,16 +6,16 @@ pacman::p_load(readxl,dplyr,tidyverse,optmatch,lpSolve,smd,WeightIt,lme4,
 
 
 ## ---------------------------------------------------------------------------------------------------------------------
-df=readRDS("C:\\Users\\P095206\\OneDrive - Amsterdam UMC\\Shared material with Elia\\PhD\\Project 5 - Simulation study in SATs\\Data\\paper\\main_analysis\\with duration\\continuous\\population_diff_0.15.rds") %>% 
+df=readRDS(file.path(Sys.getenv("SIM_PROJECT"),"Data/paper/main_analysis/with duration/continuous/population_diff_0.15.rds")) %>% 
   select(id,timen,trt,trt_overall,duration,aoo,sex,hui_trt,yoo)
 # n rows
 nrow(df)
 
 
 ## ----warning=F--------------------------------------------------------------------------------------------------------
-function_dirs=c("C:\\Users\\P095206\\OneDrive - Amsterdam UMC\\Shared material with Elia\\PhD\\Project 5 - Simulation study in SATs\\Code\\paper\\R\\functions\\wrapper\\continuous\\with duration",
-                "C:\\Users\\P095206\\OneDrive - Amsterdam UMC\\Shared material with Elia\\PhD\\Project 5 - Simulation study in SATs\\Code\\paper\\R\\functions\\matching",
-                "C:\\Users\\P095206\\OneDrive - Amsterdam UMC\\Shared material with Elia\\PhD\\Project 5 - Simulation study in SATs\\Code\\paper\\R\\functions\\regression")
+function_dirs=c(file.path(Sys.getenv("SIM_CODE"),"functions/wrapper/continuous/with duration"),
+                file.path(Sys.getenv("SIM_CODE"),"functions/matching"),
+                file.path(Sys.getenv("SIM_CODE"),"functions/regression"))
 for (i in 1:length(function_dirs)){
   files=list.files(function_dirs[i], pattern = "\\.R$", full.names = TRUE)
 sapply(files, source)
@@ -144,9 +144,9 @@ elapsed; elapsed["elapsed"]
 
 
 ## ---------------------------------------------------------------------------------------------------------------------
-saveRDS(results,"C:\\Users\\P095206\\OneDrive - Amsterdam UMC\\Shared material with Elia\\PhD\\Project 5 - Simulation study in SATs\\Data\\paper\\main_analysis\\with duration\\continuous\\results_diff_0.15.rds")
+saveRDS(results,file.path(Sys.getenv("SIM_PROJECT"),"Data/paper/main_analysis/with duration/continuous/results_diff_0.15.rds"))
 
 
 ## ---------------------------------------------------------------------------------------------------------------------
-knitr::purl("C:\\Users\\P095206\\OneDrive - Amsterdam UMC\\Shared material with Elia\\PhD\\Project 5 - Simulation study in SATs\\Code\\paper\\R\\main_analysis\\with duration\\continuous\\analysis\\analysis_diff_0.15.qmd")
+knitr::purl(file.path(Sys.getenv("SIM_CODE"),"main_analysis/with duration/continuous/analysis/analysis_diff_0.15.qmd"))
 

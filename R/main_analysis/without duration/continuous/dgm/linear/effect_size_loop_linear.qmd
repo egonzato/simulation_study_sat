@@ -15,9 +15,9 @@ pacman::p_load(dplyr,ggplot2,lubridate,ipw,emmeans,marginaleffects,
 # Function
 
 ```{r}
-function_dirs=c("C:\\Users\\P095206\\OneDrive - Amsterdam UMC\\Shared material with Elia\\PhD\\Project 5 - Simulation study in SATs\\Code\\paper\\R\\functions\\wrapper\\continuous\\without duration",
-                "C:\\Users\\P095206\\OneDrive - Amsterdam UMC\\Shared material with Elia\\PhD\\Project 5 - Simulation study in SATs\\Code\\paper\\R\\functions\\matching",
-                "C:\\Users\\P095206\\OneDrive - Amsterdam UMC\\Shared material with Elia\\PhD\\Project 5 - Simulation study in SATs\\Code\\paper\\R\\functions\\regression")
+function_dirs=c(file.path(Sys.getenv("SIM_CODE"),"functions/wrapper/continuous/without duration"),
+                file.path(Sys.getenv("SIM_CODE"),"functions/matching"),
+                file.path(Sys.getenv("SIM_CODE"),"functions/regression"))
 for (i in 1:length(function_dirs)){
   files=list.files(function_dirs[i], pattern = "\\.R$", full.names = TRUE)
 sapply(files, source)
@@ -125,7 +125,7 @@ set.seed(181299)
 # targets
 targets=c(0,0.025,0.075,0.15)
 # set path
-folder="C:\\Users\\P095206\\OneDrive - Amsterdam UMC\\Shared material with Elia\\PhD\\Project 5 - Simulation study in SATs\\Data\\paper\\main_analysis\\without duration\\continuous\\population_diff_"
+folder=file.path(Sys.getenv("SIM_PROJECT"),"Data/paper/main_analysis/without duration/continuous/population_diff_")
 # save multiple dataset
 for (i in 1:length(targets)){
   # redefine time axis
@@ -146,5 +146,5 @@ df_sim=df_sim %>%
 Purl
 
 ```{r}
-knitr::purl("C:\\Users\\P095206\\OneDrive - Amsterdam UMC\\Shared material with Elia\\PhD\\Project 5 - Simulation study in SATs\\Code\\paper\\R\\main_analysis\\without duration\\continuous\\dgm\\linear\\effect_size_loop_linear.qmd")
+knitr::purl(file.path(Sys.getenv("SIM_CODE"),"main_analysis/without duration/continuous/dgm/linear/effect_size_loop_linear.qmd"))
 ```

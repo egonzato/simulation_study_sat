@@ -35,7 +35,7 @@ p=ggplot(dag_tidy,aes(x=x,y=y,xend=xend,yend=yend))+
   guides(col='none')+
   theme(legend.position="right")
 # save plot
-ggsave("C:\\Users\\P095206\\OneDrive - Amsterdam UMC\\Shared material with Elia\\PhD\\Project 5 - Simulation study in SATs\\Figures\\paper\\dag_surv.png",
+ggsave(file.path(Sys.getenv("SIM_PROJECT"),"Figures/paper/dag_surv.png"),
        p,
        width = 6, height = 6, units = "in",
        dpi = 300)
@@ -80,7 +80,7 @@ p=ggplot(dag_tidy,aes(x=x,y=y,xend=xend,yend=yend))+
   guides(col='none')+
   theme(legend.position="right")
 # save plot
-ggsave("C:\\Users\\P095206\\OneDrive - Amsterdam UMC\\Shared material with Elia\\PhD\\Project 5 - Simulation study in SATs\\Figures\\paper\\dag_cont.png",
+ggsave(file.path(Sys.getenv("SIM_PROJECT"),"Figures/paper/dag_cont.png"),
        p,
        width = 6, height = 6, units = "in",
        dpi = 300)

@@ -27,12 +27,12 @@ pacman::p_load(dplyr,ggplot2,readr)
 # Settings
 
 ```{r}
-base="C:\\Users\\P095206\\OneDrive - Amsterdam UMC\\Shared material with Elia\\PhD\\Project 5 - Simulation study in SATs\\"
+base=paste0(Sys.getenv("SIM_PROJECT"),"/")
 # populations of the main analysis (one per effect size)
-in_dir=paste0(base,"Data\\paper\\main_analysis\\with duration\\continuous\\")
+in_dir=file.path(Sys.getenv("SIM_PROJECT"),"Data/paper/main_analysis/with duration/continuous/")
 effects=c("0","0.05","0.15","0.3")
 # where the populations with missing visits are saved
-out_dir=paste0(base,"Data\\paper\\sensitivity_analysis\\missing_data\\with duration\\")
+out_dir=file.path(Sys.getenv("SIM_PROJECT"),"Data/paper/sensitivity_analysis/missing_data/with duration/")
 dir.create(out_dir,recursive=TRUE,showWarnings=FALSE)
 # share of follow-up visits of the controls that is missing
 p_miss=0.2
@@ -176,5 +176,5 @@ bind_rows(pop %>% mutate(data="all visits"),
 # knitr
 
 ```{r}
-knitr::purl("C:\\Users\\P095206\\OneDrive - Amsterdam UMC\\Shared material with Elia\\PhD\\Project 5 - Simulation study in SATs\\Code\\paper\\R\\sensitivity_analyses\\continuous\\missing_data\\with_duration\\dgm\\missingness.qmd")
+knitr::purl(file.path(Sys.getenv("SIM_CODE"),"sensitivity_analyses/continuous/missing_data/with_duration/dgm/missingness.qmd"))
 ```

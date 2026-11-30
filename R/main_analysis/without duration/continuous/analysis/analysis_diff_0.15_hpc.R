@@ -2,7 +2,10 @@
 ## Anchored continuous branch: analysis for the HPC (HELIOS), also runs on the laptop
 ##
 ## Same analysis as analysis_diff_0.15.qmd. What differs:
-##  - paths are built from one project root (SIM_ROOT), so the script runs on Windows and Linux
+##  - paths come from two environment variables, so the script runs on Windows and Linux:
+##      SIM_CODE    = the R folder of the git clone (functions, scripts)
+##      SIM_PROJECT = the project folder that contains Data/paper (populations, results)
+##    laptop: set once in ~/.Renviron; HPC: exported in the Slurm script
 ##  - settings come from the command line, so the same script serves every run
 ##  - the cores are the ones Slurm gives to the job, not all the cores of the node
 ##  - with a Slurm job array, every array job runs one part of the grid and saves its own file;
@@ -40,10 +43,10 @@ effect    =if (length(args)>=1) args[1] else "0.15"
 n_reps    =if (length(args)>=2) as.integer(args[2]) else 10
 b_reps    =if (length(args)>=3) as.integer(args[3]) else 1
 chunk_size=if (length(args)>=4) as.integer(args[4]) else n_reps
-# project root: on the HPC set in the Slurm script (export SIM_ROOT=...), on the laptop the OneDrive folder
-root=Sys.getenv("SIM_ROOT",unset="C:/Users/P095206/OneDrive - Amsterdam UMC/Shared material with Elia/PhD/Project 5 - Simulation study in SATs")
-code_dir=file.path(root,"Code","paper","R")
-data_dir=file.path(root,"Data","paper","main_analysis","without duration","continuous")
+# paths: see the header (SIM_CODE, SIM_PROJECT)
+if (Sys.getenv("SIM_CODE")=="" || Sys.getenv("SIM_PROJECT")=="") stop("set SIM_CODE and SIM_PROJECT (laptop: ~/.Renviron; HPC: Slurm script)")
+code_dir=Sys.getenv("SIM_CODE")
+data_dir=file.path(Sys.getenv("SIM_PROJECT"),"Data","paper","main_analysis","without duration","continuous")
 out_dir =file.path(data_dir,"hpc")
 dir.create(out_dir,recursive=TRUE,showWarnings=FALSE)
 # base seed, the same as analysis_diff_0.15.qmd

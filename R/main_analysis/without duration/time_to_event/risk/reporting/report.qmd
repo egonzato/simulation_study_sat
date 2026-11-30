@@ -18,11 +18,11 @@ pacman::p_load(dplyr,tidyr,ggplot2,readr)
 
 ```{r}
 # root of the project folder
-base="C:\\Users\\P095206\\OneDrive - Amsterdam UMC\\Shared material with Elia\\PhD\\Project 5 - Simulation study in SATs\\"
+base=paste0(Sys.getenv("SIM_PROJECT"),"/")
 # label used in titles and file names
 branch="Unanchored, continuous"
 # results files, one per effect size, named by the effect size as it should appear in the figures
-results_files=c("0.15"=paste0(base,"Data\\paper\\main_analysis\\with duration\\continuous\\results_diff_0.15.rds"))
+results_files=c("0.15"=file.path(Sys.getenv("SIM_PROJECT"),"Data/paper/main_analysis/with duration/continuous/results_diff_0.15.rds"))
 # true value of the estimand for each file (same names as above)
 truths=c("0.15"=0.15)
 # "difference" for the continuous outcome, "ratio" for the risk ratio
@@ -30,7 +30,7 @@ scale="difference"
 # effect size and sample sizes of the reference scenario shown in this document
 ref_effect="0.15"; ref_ntrt=30; ref_nctrl=100
 # folder where all figures and the table of performance measures are saved
-out_dir=paste0(base,"Results\\paper\\main_analysis\\with duration\\continuous\\")
+out_dir=file.path(Sys.getenv("SIM_PROJECT"),"Results/paper/main_analysis/with duration/continuous/")
 dir.create(out_dir,recursive=TRUE,showWarnings=FALSE)
 # optional: performance tables (CSV) saved by this file for other branches, to compare branches side by side
 # e.g. compare_files=c("Anchored"=paste0(...,"performance_Anchored_time_to_event.csv"),"Unanchored"=...)
@@ -42,7 +42,7 @@ file_tag=function(...) gsub("[^A-Za-z0-9.]+","_",paste(branch,...,sep="_"))
 
 Examples for the other branches:
 
--   anchored continuous: `results_files=c("0.15"=paste0(base,"Data\\paper\\main_analysis\\without duration\\continuous\\results_diff_0.15.rds"))`, `scale="difference"`
+-   anchored continuous: `results_files=c("0.15"=file.path(Sys.getenv("SIM_PROJECT"),"Data/paper/main_analysis/without duration/continuous/results_diff_0.15.rds"))`, `scale="difference"`
 -   time-to-event: `results_files=c("1"=..._rr_1...rds, "0.75"=..., "0.5"=..., "0.25"=...)`, `truths=c("1"=1,"0.75"=0.75,"0.5"=0.5,"0.25"=0.25)`, `scale="ratio"`, `ref_effect="0.5"`
 -   comparison of branches: run this file once per branch, then list the saved `performance_*.csv` files in `compare_files`
 
@@ -569,5 +569,5 @@ if (length(compare_files)>1){
 # knitr
 
 ```{r}
-knitr::purl("C:\\Users\\P095206\\OneDrive - Amsterdam UMC\\Shared material with Elia\\PhD\\Project 5 - Simulation study in SATs\\Code\\paper\\R\\main_analysis\\without duration\\time_to_event\\risk\\reporting\\report.qmd")
+knitr::purl(file.path(Sys.getenv("SIM_CODE"),"main_analysis/without duration/time_to_event/risk/reporting/report.qmd"))
 ```

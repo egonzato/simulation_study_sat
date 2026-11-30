@@ -13,7 +13,7 @@ pacman::p_load(dplyr,lubridate)
 # Source functions
 
 ```{r}
-function_dirs = c("C:\\Users\\P095206\\OneDrive - Amsterdam UMC\\Shared material with Elia\\PhD\\Project 5 - Simulation study in SATs\\Code\\paper\\R\\functions\\wrapper\\time_to_event")
+function_dirs = c(file.path(Sys.getenv("SIM_CODE"),"functions/wrapper/time_to_event"))
 for (i in seq_along(function_dirs)) {
   files = list.files(function_dirs[i], pattern = "\\.R$", full.names = TRUE)
   sapply(files, source)

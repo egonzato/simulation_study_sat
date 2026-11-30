@@ -15,10 +15,10 @@ pacman::p_load(dplyr,ggplot2,lubridate,ipw,emmeans,marginaleffects,
 # List functions
 
 ```{r}
-base="C:\\Users\\P095206\\OneDrive - Amsterdam UMC\\Shared material with Elia\\PhD\\Project 5 - Simulation study in SATs\\"
-function_dirs=c(paste0(base,"Code\\paper\\R\\functions\\wrapper\\continuous\\with duration"),
-                paste0(base,"Code\\paper\\R\\functions\\matching"),
-                paste0(base,"Code\\paper\\R\\functions\\regression"))
+base=paste0(Sys.getenv("SIM_PROJECT"),"/")
+function_dirs=c(file.path(Sys.getenv("SIM_CODE"),"functions/wrapper/continuous/with duration"),
+                file.path(Sys.getenv("SIM_CODE"),"functions/matching"),
+                file.path(Sys.getenv("SIM_CODE"),"functions/regression"))
 for (i in 1:length(function_dirs)){
   files=list.files(function_dirs[i], pattern = "\\.R$", full.names = TRUE)
   sapply(files, source)
@@ -133,7 +133,7 @@ Loop through effect size
 ```{r}
 set.seed(181299)
 targets=c(0,0.025,0.075,0.15)
-folder=paste0(base,"Data\\paper\\main_analysis\\with duration\\continuous\\population_diff_")
+folder=file.path(Sys.getenv("SIM_PROJECT"),"Data/paper/main_analysis/with duration/continuous/population_diff_")
 for (i in 1:length(targets)){
   # treatment effect accrues with time on treatment (timen_trt = 0 at trial entry)
   out=df_sim %>% mutate(hui_trt=hui_untrt+0*trt+targets[i]*trt*timen_trt)
@@ -144,5 +144,5 @@ for (i in 1:length(targets)){
 Purl
 
 ```{r}
-knitr::purl("C:\\Users\\P095206\\OneDrive - Amsterdam UMC\\Shared material with Elia\\PhD\\Project 5 - Simulation study in SATs\\Code\\paper\\R\\main_analysis\\with duration\\continuous\\dgm\\effect_size_loop.qmd")
+knitr::purl(file.path(Sys.getenv("SIM_CODE"),"main_analysis/with duration/continuous/dgm/effect_size_loop.qmd"))
 ```
