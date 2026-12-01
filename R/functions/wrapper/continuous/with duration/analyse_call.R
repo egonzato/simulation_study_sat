@@ -17,7 +17,8 @@ analyse_call=function(data,landmark=2,methods){
   # marginalize
   marginal=emmeans(fit, ~ trt | time_aligned,
                    at = list(time_aligned=landmark),
-                   cov.reduce=list(yoo=mean))
+                   cov.reduce=list(yoo=mean),
+                   lmer.df="asymptotic")  # only the estimate is used: skip Kenward-Roger/Satterthwaite df (slow)
   # see contrast
   # treated minus untreated (pairs() would give untreated minus treated)
   ate=summary(contrast(marginal, method="trt.vs.ctrl", ref=1))$estimate[1]

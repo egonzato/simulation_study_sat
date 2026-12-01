@@ -55,7 +55,8 @@ gcomp=function(data=NULL,indices,treatment=NULL,time=NULL,estimand="ATE",estimat
     # assign landmark evaluation point
     marginal=emmeans(fit, ~ trt_overall | timen,
                      at = list(timen=2),
-                     cov.reduce=list(yoo=mean))
+                     cov.reduce=list(yoo=mean),
+                   lmer.df="asymptotic")  # only the estimate is used: skip Kenward-Roger/Satterthwaite df (slow)
     # see contrast
     result=summary(contrast(marginal, method="trt.vs.ctrl", ref=1))$estimate[1]
   }

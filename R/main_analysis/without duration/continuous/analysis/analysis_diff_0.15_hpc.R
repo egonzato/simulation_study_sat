@@ -116,12 +116,14 @@ tasks=expand.grid(rep=reps,cell=cells) %>%
 ## ---- parallel backend: the cores of this job ----------------------------------------------------
 # availableCores() follows the cores Slurm gives the job (batch job or RStudio server session);
 # on the laptop (no Slurm) it leaves one core free
-workers=if (Sys.getenv("SLURM_JOB_ID")!="") availableCores() else max(1,availableCores()-1)
+workers=if (Sys.getenv("SLURM_JOB_ID")!="" || Sys.getenv("SLURM_CPUS_ON_NODE")!="") availableCores() else max(1,availableCores()-1)
 options(future.globals.maxSize=2*1024^3)
 registerDoFuture()
-if (.Platform$OS.type=="unix") plan(multicore,workers=workers) else plan(multisession,workers=workers)
+# forked workers (multicore) are fastest, but RStudio does not allow them (it silently runs on one core):
+# multisession there and on Windows, multicore in batch jobs (Rscript / sbatch) on Linux
+if (.Platform$OS.type=="unix" && Sys.getenv("RSTUDIO")!="1") plan(multicore,workers=workers) else plan(multisession,workers=workers)
 registerDoRNG(job_seed)
-cat(sprintf("workers: %d\n",workers))
+cat(sprintf("workers: %d (%s)\n",workers,if (inherits(plan(),"multicore")) "multicore" else if (inherits(plan(),"multisession")) "multisession" else class(plan())[1]))
 # progress file: one line per finished repetition (read it while the run goes, e.g. readLines(progress_file))
 progress_file=sub("\\.rds$",".txt",file.path(dirname(out_file),paste0("progress_",basename(out_file))))
 writeLines(sprintf("%s start: %d repetitions on %d workers",format(Sys.time(),"%H:%M:%S"),nrow(tasks),workers),progress_file)
