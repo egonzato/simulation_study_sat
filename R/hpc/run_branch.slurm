@@ -17,8 +17,10 @@
 ## 3. follow:   squeue --me      progress: <results folder>/hpc/progress/
 ##    usage:    sacct -j <jobid>      seff <jobid>_<task>
 ## 4. combine, when all jobs finished (seconds; fine on the login node):
-##      apptainer exec --bind /appdata/users/P095206 /trinity/shared/apps/ood_rstudio/bioconductor_3.20-R-4.4.2.sif \
+##      R_LIBS_USER=/appdata/users/P095206/R/libs/4.4.2 apptainer exec --bind /appdata/users/P095206 \
+##        /trinity/shared/apps/ood_rstudio/bioconductor_3.20-R-4.4.2.sif \
 ##        Rscript /home/P095206/simulation_study_sat/R/hpc/combine_branch.R anchored_continuous 2
+##    (or once: echo 'export R_LIBS_USER=/appdata/users/P095206/R/libs/4.4.2' >> ~/.bashrc)
 ## =============================================================================================
 #SBATCH --job-name=sat_sim
 #SBATCH --partition=defq
