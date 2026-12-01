@@ -131,6 +131,7 @@ cat("progress:",progress_file,"\n")
 start.time=proc.time()
 results=foreach(t=seq_len(nrow(tasks)),.combine=rbind,
                 .packages=c("dplyr","smd","optmatch","lme4","emmeans")) %dopar% {
+  t0=Sys.time()
   ntrti=tasks$ntrt[t]
   nctrli=tasks$nctrl[t]
   # sample
@@ -173,7 +174,8 @@ results=foreach(t=seq_len(nrow(tasks)),.combine=rbind,
               mean_converged=mean(converged),
               .groups="drop")
   # progress line (append is safe enough for one short line per repetition)
-  cat(sprintf("%s repetition %d done (cell %d, %d x %d)\n",format(Sys.time(),"%H:%M:%S"),tasks$sim[t],tasks$cell[t],ntrti,nctrli),
+  secs=as.numeric(difftime(Sys.time(),t0,units="secs"))
+  cat(sprintf("%s repetition %d done (cell %d, %d x %d) in %.0f s\n",format(Sys.time(),"%H:%M:%S"),tasks$sim[t],tasks$cell[t],ntrti,nctrli,secs),
       file=progress_file,append=TRUE)
   point_results %>%
     left_join(se_results,by=c("method","ratio")) %>%
@@ -181,10 +183,14 @@ results=foreach(t=seq_len(nrow(tasks)),.combine=rbind,
            ntrt=ntrti,
            nctrl=nctrli,
            smdageb=smdageb,
-           smdsexb=smdsexb)
+           smdsexb=smdsexb,
+           secs=secs)
 }
 elapsed=proc.time()-start.time
-cat(sprintf("done: %d repetitions in %.1f minutes\n",nrow(tasks),elapsed["elapsed"]/60))
+done_line=sprintf("done: %d repetitions in %.1f minutes on %d workers = %.2f core-hours (b_reps %d)",
+                  nrow(tasks),elapsed["elapsed"]/60,workers,elapsed["elapsed"]*workers/3600,b_reps)
+cat(done_line,"\n")
+cat(sprintf("%s %s\n",format(Sys.time(),"%H:%M:%S"),done_line),file=progress_file,append=TRUE)
 
 ## ---- save ---------------------------------------------------------------------------------------
 saveRDS(results,out_file)
