@@ -25,7 +25,7 @@
 ##     n_reps     : repetitions per sample-size cell
 ##     b_reps     : bootstrap samples per repetition
 ##     chunk_size : repetitions per array job (default n_reps)
-##     effects    : comma-separated subset, e.g. "0,0.15" (default: all four, priority order)
+##     effects    : subset separated by commas or colons, e.g. "0,0.15" or "0:0.15" (default: all four, priority order)
 ##   RStudio: set args_override before sourcing, e.g.
 ##     args_override=c("anchored_continuous","2","1")
 ##     source(file.path(Sys.getenv("SIM_CODE"),"hpc/run_branch.R"))
@@ -175,7 +175,7 @@ if (!branch %in% names(branches)) stop("branch must be one of: ",paste(names(bra
 cfg=branches[[branch]]
 
 ## effect sizes to run: given subset (in the order given) or all, priority order
-effects=if (length(args)>=5 && args[5]!="") strsplit(args[5],",")[[1]] else cfg$priority
+effects=if (length(args)>=5 && args[5]!="") strsplit(args[5],"[,:]")[[1]] else cfg$priority
 if (!all(effects %in% cfg$effects)) stop("effects for ",branch," must be among: ",paste(cfg$effects,collapse=", "))
 data_dir=do.call(file.path,as.list(c(Sys.getenv("SIM_PROJECT"),"Data","paper",cfg$data_dir)))
 out_dir=file.path(data_dir,"hpc")
