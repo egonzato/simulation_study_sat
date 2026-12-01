@@ -4,33 +4,47 @@ format: html
 editor: visual
 ---
 
-One reporting file for all four branches (anchored/unanchored × continuous/time-to-event). Only the **settings** chunk changes between branches. Every figure is drawn for the reference scenario in the document and saved for all scenarios and effect sizes in `out_dir`, so that main and supplementary figures can be chosen afterwards.
+One reporting file for all four branches (anchored/unanchored × continuous/time-to-event). Only the **settings** chunk changes between branches: for the HPC results (`combine_branch.R`), choose `branch_key` and `run_label`, and everything else follows. Every figure is drawn for the reference scenario in the document and saved for all scenarios and effect sizes in `out_dir`, so that main and supplementary figures can be chosen afterwards.
 
 Performance measures and Monte Carlo standard errors (MCSE) follow Morris, White and Crowther (2019), Table 6. For the risk ratio, bias, coverage and rejection are computed on the log scale, using the bootstrap SE of log(RR) (`se_log`).
 
 # Libraries
 
 ```{r}
-pacman::p_load(dplyr,tidyr,ggplot2,readr)
+# install once if needed: install.packages(c("dplyr","tidyr","ggplot2","readr"))
+suppressPackageStartupMessages({library(dplyr); library(tidyr); library(ggplot2); library(readr)})
 ```
 
 # Settings
 
 ```{r}
-# root of the project folder
-base=paste0(Sys.getenv("SIM_PROJECT"),"/")
+# branch to report: anchored_continuous, unanchored_continuous, anchored_survival, unanchored_survival
+# (set report_branch / report_run in the console before running the chunks, so this file needs no editing)
+branch_key=if (exists("report_branch")) report_branch else "anchored_continuous"
+# name of the run: figures and tables go to Results/paper/main_analysis/<branch folder>/<run_label>/
+run_label=if (exists("report_run")) report_run else "pilot"
+# HPC results: one file per effect size, made by combine_branch.R
+branch_info=list(
+  anchored_continuous  =list(label="Anchored, continuous",   folder="without duration/continuous",    prefix="diff_",effects=c("0","0.05","0.15","0.3"),scale="difference",ref="0.15"),
+  unanchored_continuous=list(label="Unanchored, continuous", folder="with duration/continuous",       prefix="diff_",effects=c("0","0.05","0.15","0.3"),scale="difference",ref="0.15"),
+  anchored_survival    =list(label="Anchored, time-to-event",folder="without duration/time_to_event", prefix="rr_",  effects=c("1","0.75","0.5","0.25"),scale="ratio",     ref="0.5"),
+  unanchored_survival  =list(label="Unanchored, time-to-event",folder="with duration/time_to_event",  prefix="rr_",  effects=c("1","0.75","0.5","0.25"),scale="ratio",     ref="0.5"))
+bi=branch_info[[branch_key]]
 # label used in titles and file names
-branch="Unanchored, continuous"
-# results files, one per effect size, named by the effect size as it should appear in the figures
-results_files=c("0.15"=file.path(Sys.getenv("SIM_PROJECT"),"Data/paper/main_analysis/with duration/continuous/results_diff_0.15.rds"))
+branch=bi$label
+# results files, one per effect size (only those that exist), named by the effect size
+results_files=setNames(file.path(Sys.getenv("SIM_PROJECT"),"Data/paper/main_analysis",bi$folder,
+                                 paste0("results_",bi$prefix,bi$effects,"_hpc.rds")),bi$effects)
+results_files=results_files[file.exists(results_files)]
+if (length(results_files)==0) stop("no results files for ",branch_key,": run combine_branch.R first")
 # true value of the estimand for each file (same names as above)
-truths=c("0.15"=0.15)
+truths=setNames(as.numeric(names(results_files)),names(results_files))
 # "difference" for the continuous outcome, "ratio" for the risk ratio
-scale="difference"
+scale=bi$scale
 # effect size and sample sizes of the reference scenario shown in this document
-ref_effect="0.15"; ref_ntrt=30; ref_nctrl=100
+ref_effect=if (bi$ref %in% names(results_files)) bi$ref else names(results_files)[1]; ref_ntrt=30; ref_nctrl=100
 # folder where all figures and the table of performance measures are saved
-out_dir=file.path(Sys.getenv("SIM_PROJECT"),"Results/paper/main_analysis/with duration/continuous/")
+out_dir=paste0(file.path(Sys.getenv("SIM_PROJECT"),"Results/paper/main_analysis",bi$folder,run_label),"/")
 dir.create(out_dir,recursive=TRUE,showWarnings=FALSE)
 # optional: performance tables (CSV) saved by this file for other branches, to compare branches side by side
 # e.g. compare_files=c("Anchored"=paste0(...,"performance_Anchored_time_to_event.csv"),"Unanchored"=...)
@@ -40,11 +54,7 @@ scenario_label=function(ntrt,nctrl) paste0(ntrt," treated, ",nctrl," controls")
 file_tag=function(...) gsub("[^A-Za-z0-9.]+","_",paste(branch,...,sep="_"))
 ```
 
-Examples for the other branches:
-
--   anchored continuous: `results_files=c("0.15"=file.path(Sys.getenv("SIM_PROJECT"),"Data/paper/main_analysis/without duration/continuous/results_diff_0.15.rds"))`, `scale="difference"`
--   time-to-event: `results_files=c("1"=..._rr_1...rds, "0.75"=..., "0.5"=..., "0.25"=...)`, `truths=c("1"=1,"0.75"=0.75,"0.5"=0.5,"0.25"=0.25)`, `scale="ratio"`, `ref_effect="0.5"`
--   comparison of branches: run this file once per branch, then list the saved `performance_*.csv` files in `compare_files`
+Laptop results (the analysis .qmd files) can still be read by replacing `results_files` with the paths of those files.
 
 # Load results
 
