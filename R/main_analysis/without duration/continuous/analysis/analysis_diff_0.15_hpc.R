@@ -12,8 +12,11 @@
 ##    combine_results_hpc.R puts the parts together
 ##
 ## Usage
-##   laptop (RStudio): set the defaults below and source the file; with no Slurm array it runs the
-##     whole grid, with the same seed as analysis_diff_0.15.qmd
+##   RStudio (laptop or HPC RStudio server): set the settings before sourcing, e.g.
+##     args_override=c("0.15","2","1")   # effect, n_reps, b_reps (chunk_size optional)
+##     source(file.path(Sys.getenv("SIM_CODE"),"main_analysis/without duration/continuous/analysis/analysis_diff_0.15_hpc.R"))
+##     without args_override the defaults below are used; with no Slurm array it runs the whole grid
+##   progress: every finished repetition adds a line to hpc/progress_<results file>.txt (see the printout)
 ##   terminal / HPC:   Rscript analysis_diff_0.15_hpc.R <effect> <n_reps> <b_reps> <chunk_size>
 ##     effect     : effect size in the file names of the populations ("0", "0.05", "0.15", "0.3")
 ##     n_reps     : repetitions per sample-size scenario (grid cell)
@@ -38,7 +41,8 @@ suppressPackageStartupMessages({
 })
 
 ## ---- settings ---------------------------------------------------------------------------------
-args=commandArgs(trailingOnly=TRUE)
+# settings: args_override (set before sourcing in RStudio) or the command line
+args=if (exists("args_override")) as.character(args_override) else commandArgs(trailingOnly=TRUE)
 effect    =if (length(args)>=1) args[1] else "0.15"
 n_reps    =if (length(args)>=2) as.integer(args[2]) else 10
 b_reps    =if (length(args)>=3) as.integer(args[3]) else 1
@@ -110,13 +114,18 @@ tasks=expand.grid(rep=reps,cell=cells) %>%
   mutate(ntrt=grid$ntrt[cell],nctrl=grid$nctrl[cell],sim=(cell-1)*n_reps+rep)
 
 ## ---- parallel backend: the cores of this job ----------------------------------------------------
-# availableCores() follows SLURM_CPUS_PER_TASK on the HPC; on the laptop it leaves one core free
-workers=if (array_id==0) max(1,availableCores()-1) else availableCores()
+# availableCores() follows the cores Slurm gives the job (batch job or RStudio server session);
+# on the laptop (no Slurm) it leaves one core free
+workers=if (Sys.getenv("SLURM_JOB_ID")!="") availableCores() else max(1,availableCores()-1)
 options(future.globals.maxSize=2*1024^3)
 registerDoFuture()
 if (.Platform$OS.type=="unix") plan(multicore,workers=workers) else plan(multisession,workers=workers)
 registerDoRNG(job_seed)
 cat(sprintf("workers: %d\n",workers))
+# progress file: one line per finished repetition (read it while the run goes, e.g. readLines(progress_file))
+progress_file=sub("\\.rds$",".txt",file.path(dirname(out_file),paste0("progress_",basename(out_file))))
+writeLines(sprintf("%s start: %d repetitions on %d workers",format(Sys.time(),"%H:%M:%S"),nrow(tasks),workers),progress_file)
+cat("progress:",progress_file,"\n")
 
 ## ---- run ----------------------------------------------------------------------------------------
 start.time=proc.time()
@@ -163,6 +172,9 @@ results=foreach(t=seq_len(nrow(tasks)),.combine=rbind,
     summarise(se=sd(result,na.rm=TRUE),
               mean_converged=mean(converged),
               .groups="drop")
+  # progress line (append is safe enough for one short line per repetition)
+  cat(sprintf("%s repetition %d done (cell %d, %d x %d)\n",format(Sys.time(),"%H:%M:%S"),tasks$sim[t],tasks$cell[t],ntrti,nctrli),
+      file=progress_file,append=TRUE)
   point_results %>%
     left_join(se_results,by=c("method","ratio")) %>%
     mutate(sim=tasks$sim[t],
