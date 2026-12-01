@@ -25,7 +25,7 @@
 #SBATCH --array=1-36%10
 #SBATCH --cpus-per-task=4
 ## billing is the larger of CPU and memory: keep memory at or below ~2.9 GB per core where possible;
-## the survival populations (10 million people) need more just to load: check with seff in the test
+## the survival populations (1 million people) are larger than the continuous ones: check with seff in the test
 #SBATCH --mem=16G
 #SBATCH --time=01:00:00
 ## relative to the folder you submit from (create it first: mkdir -p logs)

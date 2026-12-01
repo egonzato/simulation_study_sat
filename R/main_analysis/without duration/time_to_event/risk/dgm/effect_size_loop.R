@@ -15,7 +15,7 @@ sapply(files, source)
 ## -------------------------------------------------------------------------------------------------------------
 set.seed(3111963)
 # define N
-n=1e7
+n=1e6
 # define start and end of registry
 start_date=as.Date("2005-01-01")
 end_date=as.Date("2022-12-31")
@@ -30,7 +30,7 @@ onsetdatev=end_date-floor(backward_days)
 
 ## -------------------------------------------------------------------------------------------------------------
 set.seed(22101957)
-n=1e7
+n=1e6
 df=data.frame(id=1:n,ageonset=runif(n,0.5,6),
               event=1,
               u=runif(n,0,1),

@@ -34,7 +34,7 @@ The idea is to simulate a population similar to the VWM registry, but with bigge
 options(scipen = 999)
 set.seed(181299)
 # define N
-n=1e7
+n=1e6
 # define start and end of registry
 start_date=as.Date("2005-01-01")
 end_date=as.Date("2022-12-31")
@@ -53,7 +53,7 @@ Both calendar year and age of onset will be simulated from a uniform distributio
 
 ```{r}
 set.seed(03111963)
-n=1e7
+n=1e6
 df=data.frame(id=1:n,
               onsetdate=onsetdatev,
               ageonset=runif(n,0.5,6),
