@@ -1,6 +1,12 @@
 ---
 title: "Performance of the methods"
-format: html
+format:
+  html:
+    embed-resources: true
+    toc: true
+params:
+  branch: "anchored_continuous"
+  run: "pilot"
 editor: visual
 ---
 
@@ -20,9 +26,10 @@ suppressPackageStartupMessages({library(dplyr); library(tidyr); library(ggplot2)
 ```{r}
 # branch to report: anchored_continuous, unanchored_continuous, anchored_survival, unanchored_survival
 # (set report_branch / report_run in the console before running the chunks, so this file needs no editing)
-branch_key=if (exists("report_branch")) report_branch else "anchored_continuous"
+# rendering a branch (terminal): quarto render report.qmd -P branch:unanchored_continuous --output report_unanchored_continuous.html
+branch_key=if (exists("report_branch")) report_branch else if (exists("params")) params$branch else "anchored_continuous"
 # name of the run: figures and tables go to Results/paper/main_analysis/<branch folder>/<run_label>/
-run_label=if (exists("report_run")) report_run else "pilot"
+run_label=if (exists("report_run")) report_run else if (exists("params")) params$run else "pilot"
 # HPC results: one file per effect size, made by combine_branch.R
 branch_info=list(
   anchored_continuous  =list(label="Anchored, continuous",   folder="without duration/continuous",    prefix="diff_",effects=c("0","0.05","0.15","0.3"),scale="difference",ref="0.15"),
@@ -578,6 +585,9 @@ if (length(compare_files)>1){
 
 # knitr
 
+Creates an R version of this file; not run when rendering.
+
 ```{r}
+#| eval: false
 knitr::purl(file.path(Sys.getenv("SIM_CODE"),"main_analysis/without duration/time_to_event/risk/reporting/report.qmd"))
 ```
