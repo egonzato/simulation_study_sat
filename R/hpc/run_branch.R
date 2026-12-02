@@ -135,10 +135,13 @@ survival_common=list(
   wrapper="time_to_event", packages=c("dplyr","smd","optmatch","survival"),
   sample=function(pop,ntrt,nctrl) trial_sampler(trtsubpop=pop$trt,ctrlsubpop=pop$untrt,ntrt=ntrt,nctrl=nctrl),
   balance=function(dftrial) c(smdageb=smd(dftrial$ageonset,dftrial$trt)$estimate,smdsexb=smd(dftrial$sex,dftrial$trt)$estimate),
-  log_scale=TRUE, extra=function(dftrial) list(event_before=as.numeric(table(dftrial$event)[2]))
+  log_scale=TRUE
 )
 survival_anchored=modifyList(survival_common,list(
   data_dir=c("main_analysis","without duration","time_to_event"),
+  # events within 2 years of time zero in the drawn sample (everyone has event=1 eventually)
+  extra=function(dftrial) list(events_trt_2y=sum(dftrial$trt==1 & dftrial$timetotal<=730),
+                               events_ctrl_2y=sum(dftrial$trt==0 & dftrial$timetotal<=730)),
   load=function(file){
     pop=readRDS(file)
     list(trt  =pop %>% filter(trt==1) %>% select(id,ageonset,sex,calendar,event,timetotal,trt),
@@ -156,6 +159,10 @@ survival_anchored=modifyList(survival_common,list(
 ))
 survival_unanchored=modifyList(survival_common,list(
   data_dir=c("main_analysis","with duration","time_to_event"),
+  # events within 2 years of treatment start among the trial participants; for the controls time zero
+  # depends on the alignment with each participant, so their events are counted after matching only
+  extra=function(dftrial) list(events_trt_2y=sum(dftrial$trt==1 & dftrial$time<=730),
+                               events_ctrl_2y=NA_real_),
   load=function(file){
     pop=readRDS(file)
     list(trt  =pop %>% filter(trt==1) %>% select(id,ageonset,sex,calendar,event,duration,time,trt),
