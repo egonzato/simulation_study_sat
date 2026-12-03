@@ -10,11 +10,11 @@
 ##   cd /home/P095206/sim_project && mkdir -p logs
 ##
 ##   test  (2 repetitions, 1 bootstrap; the defaults below):
-##     sbatch --export=ALL,BRANCH=unanchored_continuous /home/P095206/simulation_study_sat/R/hpc/run_branch.slurm
+##     sbatch --export=ALL,BRANCH=unanchored_continuous /home/P095206/simulation_study_sat/R/dplyr/hpc/run_branch.slurm
 ##   pilot (R = 100, B = 50, chunks of 50: 4 effects x 9 cells x 2 chunks = 72 jobs):
 ##     sbatch --array=1-72%10 --cpus-per-task=16 --mem=16G --time=03:00:00 \
 ##       --export=ALL,BRANCH=anchored_continuous,N_REPS=100,B_REPS=50,CHUNK_SIZE=50 \
-##       /home/P095206/simulation_study_sat/R/hpc/run_branch.slurm
+##       /home/P095206/simulation_study_sat/R/dplyr/hpc/run_branch.slurm
 ##   full  (R = 1000, chunks of 50: 720 jobs): as the pilot, with --array=1-720%10 and N_REPS=1000
 ##
 ##   number of jobs (--array) = n_effects x 9 cells x ceiling(N_REPS / CHUNK_SIZE); %10 = at most 10 at once
@@ -27,7 +27,7 @@
 ## Combine, when all jobs finished (seconds; fine on the login node; N_REPS as submitted):
 ##   R_LIBS_USER=/appdata/users/P095206/R/libs/4.4.2 apptainer exec --bind /appdata/users/P095206 \
 ##     /trinity/shared/apps/ood_rstudio/bioconductor_3.20-R-4.4.2.sif \
-##     Rscript /home/P095206/simulation_study_sat/R/hpc/combine_branch.R <branch> <N_REPS>
+##     Rscript /home/P095206/simulation_study_sat/R/dplyr/hpc/combine_branch.R <branch> <N_REPS>
 ##   (or once: echo 'export R_LIBS_USER=/appdata/users/P095206/R/libs/4.4.2' >> ~/.bashrc)
 ## =============================================================================================
 ## defaults: the quick test; the sbatch command line overrides them
@@ -51,7 +51,7 @@ CHUNK_SIZE=${CHUNK_SIZE:-$N_REPS}
 EFFECTS=${EFFECTS:-}
 
 ## ---- environment ------------------------------------------------------------------------------
-export SIM_CODE=/home/P095206/simulation_study_sat/R
+export SIM_CODE=/home/P095206/simulation_study_sat/R/dplyr
 export SIM_PROJECT=/home/P095206/sim_project
 export R_LIBS_USER=/appdata/users/P095206/R/libs/4.4.2
 
