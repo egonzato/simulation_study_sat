@@ -7,9 +7,8 @@ editor: visual
 # libraries
 
 ```{r}
-pacman::p_load(dplyr,ggplot2,lubridate,ipw,emmeans,marginaleffects,
-               lpSolve,randomForest,
-               optmatch,lme4,lmerTest,ggdag,RColorBrewer,MatchIt,lubridate)
+# only these packages are needed to generate the populations
+suppressPackageStartupMessages({library(dplyr); library(lubridate)})
 ```
 
 # List functions
@@ -142,5 +141,7 @@ for (i in 1:length(targets)){
 Purl
 
 ```{r}
+#| eval: false
+# creates the .R copy of this file (run by hand when needed; not run with Run All or render)
 knitr::purl(file.path(Sys.getenv("SIM_CODE"),"main_analysis/with duration/continuous/dgm/effect_size_loop.qmd"))
 ```

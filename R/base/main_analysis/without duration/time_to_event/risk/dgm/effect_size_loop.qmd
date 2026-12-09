@@ -7,7 +7,8 @@ editor: visual
 # Libraries
 
 ```{r}
-pacman::p_load(dplyr,lubridate,survival,survminer,ggsurvfit,rlang,ipw,ggplot2)
+# only these packages are needed to generate the populations
+suppressPackageStartupMessages({library(dplyr); library(lubridate)})
 ```
 
 # Source functions
@@ -153,5 +154,7 @@ for (i in 1:length(targets)){
 knitr
 
 ```{r}
+#| eval: false
+# creates the .R copy of this file (run by hand when needed; not run with Run All or render)
 knitr::purl(file.path(Sys.getenv("SIM_CODE"),"main_analysis/without duration/time_to_event/risk/dgm/effect_size_loop.qmd"))
 ```
