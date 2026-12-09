@@ -72,12 +72,12 @@ for (k in seq_along(tt)){
   nvis_post=nvis_post+!pre_k
   npre=npre+pre_k
   first_post=ifelse(is.na(first_post) & !pre_k,dk,first_post)
-  lastdur=ifelse(pre_k,dk-as.numeric(covs$dateonset),lastdur)   # last visit before the trial date
+  lastdur=dk-as.numeric(covs$dateonset)                         # controls keep their follow-up after the trial date: last visit
 }
 covs$nvis_post=nvis_post                                          # visits on/after the trial date
 covs$npre=npre                                                    # visits before the trial date
 covs$wait=(first_post-as.numeric(covs$dateonset))/365.25          # years from onset to trial entry
-covs$lastdur=lastdur/365.25                                       # controls: years from onset to last pre-trial visit
+covs$lastdur=lastdur/365.25                                       # controls: years from onset to the last visit
 rm(dk,pre_k,first_post,nvis_post,npre,lastdur)
 ```
 
@@ -178,6 +178,6 @@ p=res$parameters
 d=prep_long(covs, p["t_int"], p["t_age"], p["t_sex"], wait=TRUE)
 table(d$trt)                                        # treated and controls, compare with the DGM after filtering
 summary(d$duration[d$trt==1])                       # waits of the treated (years)
-summary(d$duration[d$trt==0])                       # follow-up of the controls before the trial date (years)
+summary(d$duration[d$trt==0])                       # follow-up of the controls (years)
 matched_diffs(d)                                    # dropped = treated without any eligible control, should be 0
 ```
